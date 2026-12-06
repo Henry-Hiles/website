@@ -1,107 +1,610 @@
+:root {
+    color-scheme: dark;
+
+    --bg: #12161c;
+    --surface: #181d25;
+    --surface-high: #202733;
+    --outline: #2f3845;
+    --text: #e3e8f0;
+    --muted: #96a0ae;
+
+    --primary: #8ebcff;
+    --on-primary: #002f5c;
+    --accent: #ffb77c;
+
+    --radius: 28px;
+    --rail-width: 6rem;
+
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    background: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+}
+
+@view-transition {
+    navigation: auto;
+}
+
 * {
     box-sizing: border-box;
-    max-width: 100%;
-}
-
-:root {
-    --primary: 78, 148, 228;
-    background-image: url(/background.svg);
-    background-size: cover;
-    background-position: center;
-
-    @media (prefers-reduced-motion: no-preference) {
-        scroll-behavior: smooth;
-    }
-}
-
-[variant="outlined"] {
-    border: 3px solid rgb(var(--primary));
-    background-color: #1b1f26;
 }
 
 body {
-    --circle-color: rgba(var(--primary), 0.8);
-    --bg-color: rgb(var(--mdui-color-background));
-
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue",
-        sans-serif;
-    min-height: 100vh;
-    background-repeat: no-repeat;
     margin: 0;
-
-    background: radial-gradient(
-            circle 80vw at -25vw -20vh,
-            var(--circle-color),
-            transparent
-        ),
-        radial-gradient(
-            circle 80vw at 150vw 130vh,
-            var(--circle-color),
-            transparent
-        );
+    min-height: 100svh;
+    overflow-x: clip;
+    line-height: 1.6;
 }
 
-mdui-navigation-bar {
-    background: rgba(0, 0, 0, 60%);
-    backdrop-filter: blur(5px);
+/* The two soft glows */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    width: 70vmax;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    pointer-events: none;
+    filter: blur(60px);
+}
+
+body::before {
+    top: -25vmax;
+    right: -30vmax;
+    background: radial-gradient(
+        closest-side,
+        color-mix(in oklab, var(--primary) 30%, transparent),
+        transparent
+    );
+}
+
+body::after {
+    bottom: -35vmax;
+    right: -20vmax;
+    background: radial-gradient(
+        closest-side,
+        color-mix(in oklab, var(--accent) 22%, transparent),
+        transparent
+    );
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+main,
+.site-header {
+    padding-inline: max(1.5rem, var(--rail-width)) 1.5rem;
 }
 
 main {
-    flex-direction: column;
+    max-width: calc(72rem + var(--rail-width));
+    margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.05;
+    font-weight: 800;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    margin: 0 0 1.5rem;
+}
+
+section {
+    padding-block: 2.5rem;
+}
+
+.squiggle {
+    text-decoration: underline wavy var(--accent);
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.08em;
+    text-decoration-skip-ink: none;
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    background-clip: text;
+    color: transparent;
+}
+
+.prose {
+    max-width: 60ch;
+    font-size: 1.15rem;
+    color: var(--muted);
+
+    .small {
+        font-size: 0.95rem;
+        opacity: 0.8;
+    }
+}
+
+.site-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding-block: 1.5rem;
+}
+
+/* Keep in-page jumps clear of the floating nav */
+section[id] {
+    scroll-margin-top: 4rem;
+}
+
+.brand {
     display: flex;
     align-items: center;
-    gap: 3em;
+    gap: 0.75rem;
+    text-decoration: none;
+    line-height: 1.2;
 
-    padding: 1em;
+    span {
+        display: grid;
+    }
 
-    & > * > section {
+    small {
+        color: var(--muted);
+    }
+
+    strong {
+        font-size: 1.15rem;
+        font-weight: 800;
+    }
+}
+
+.site-header nav {
+    position: fixed;
+    z-index: 10;
+    top: 1.4rem;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    padding: 0.35rem;
+    border: 1px solid var(--outline);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--surface) 80%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.3);
+
+    /* Highlight the section being read (Chromium only; no JS) */
+    scroll-target-group: auto;
+
+    a:target-current {
+        background: color-mix(in oklab, var(--primary) 22%, transparent);
+        color: var(--primary);
+    }
+
+    a {
+        padding: 0.5rem 1.25rem;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+
+    a:hover {
+        background: color-mix(in oklab, var(--text) 10%, transparent);
+    }
+}
+
+.pill-button {
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.5rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    transition:
+        border-radius 0.25s,
+        box-shadow 0.25s;
+
+    svg {
+        width: 1.25em;
+        fill: currentColor;
+    }
+
+    &:hover {
+        box-shadow: 0 0 2rem
+            color-mix(in oklab, var(--primary) 40%, transparent);
+    }
+
+    &:active {
+        border-radius: 12px;
+    }
+
+    &.big {
+        font-size: 1.15rem;
+        padding: 1.1rem 2.25rem;
+    }
+}
+
+.side-rail {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    width: var(--rail-width);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+
+    &::before,
+    &::after {
+        content: "";
+        flex: 1;
+        width: 1px;
+    }
+
+    &::before {
+        background: linear-gradient(transparent, var(--accent));
+    }
+
+    &::after {
+        background: linear-gradient(var(--primary), transparent);
+    }
+
+    a {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        color: var(--muted);
+        transition:
+            color 0.2s,
+            background 0.2s,
+            border-radius 0.2s;
+    }
+
+    a:hover {
+        color: var(--text);
+        background: color-mix(in oklab, var(--text) 10%, transparent);
+        border-radius: 14px;
+    }
+
+    svg {
+        width: 1.6rem;
+    }
+}
+
+.hero {
+    min-height: calc(100svh - 14rem);
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding-block: 2rem 4rem;
+
+    h1 {
+        font-size: clamp(2.75rem, 7.5vw, 6rem);
+        margin: 0 auto 2rem;
+        max-width: 16ch;
+    }
+}
+
+.lede {
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    color: var(--muted);
+    max-width: 40ch;
+    margin: 0 auto;
+    text-wrap: balance;
+}
+
+.hl {
+    color: var(--text);
+    text-decoration: underline 3px var(--primary);
+    text-underline-offset: 0.3em;
+
+    &.wavy {
+        text-decoration-style: wavy;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 2px;
+    }
+
+    &:hover {
+        color: var(--primary);
+    }
+
+    &.wavy:hover {
+        color: var(--accent);
+    }
+}
+
+.project {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 2.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--outline);
+    border-radius: var(--radius);
+    background: color-mix(in oklab, var(--surface) 75%, transparent);
+    transition:
+        border-color 0.3s,
+        box-shadow 0.3s;
+
+    &:hover {
+        border-color: color-mix(in oklab, var(--primary) 50%, var(--outline));
+        box-shadow: 0 0 4rem -1rem
+            color-mix(in oklab, var(--primary) 30%, transparent);
+    }
+
+    &:nth-of-type(even) .project-media {
+        order: -1;
+    }
+
+    h3 {
         display: flex;
-        flex-direction: column;
-        scroll-margin-top: 4.5rem;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: clamp(1.75rem, 3vw, 2.25rem);
+        margin: 1rem 0 0.75rem;
 
-        & div,
-        mdui-card {
-            display: flex;
-            justify-content: center;
-            gap: 1em;
+        img {
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 10px;
         }
 
-        gap: 0.5em;
-        padding: 1em 2em;
-
-        & h2 {
-            font-size: 2em;
+        a {
+            text-decoration: none;
         }
 
-        & p {
-            font-size: 1.3em;
+        a:hover {
+            text-decoration: underline 3px var(--primary);
+            text-underline-offset: 0.2em;
+        }
+    }
+
+    p {
+        color: var(--muted);
+        font-size: 1.1rem;
+        margin: 0;
+    }
+
+    p a {
+        color: var(--text);
+        text-decoration: underline 2px var(--primary);
+        text-underline-offset: 0.2em;
+    }
+
+    p a:hover {
+        color: var(--primary);
+    }
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tag {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    &.nix {
+        border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+        color: var(--primary);
+    }
+
+    &.flutter {
+        border-color: color-mix(in oklab, var(--accent) 45%, transparent);
+        color: var(--accent);
+    }
+}
+
+.chip {
+    display: inline-block;
+    padding: 0.3rem 0.9rem;
+    border-radius: 8px;
+    background: var(--surface-high);
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.project-media {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+
+    img {
+        min-width: 0;
+        max-height: 22rem;
+        object-fit: contain;
+        border-radius: 16px;
+    }
+
+    /* Side-by-side screenshots: each grows in proportion to its aspect
+       ratio, so any mix of portrait and landscape ends up the same height. */
+    &:has(img + img) {
+        align-items: flex-start;
+
+        img {
+            flex: var(--ratio) 1 0;
+            width: 0;
+            height: auto;
+            max-height: none;
+            border-radius: 16px;
+            outline: 1px solid var(--outline);
         }
     }
 }
 
-mdui-divider {
-    width: 100%;
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    padding-block: 0 3rem;
+
+    div {
+        display: grid;
+        align-content: start;
+        gap: 0.4rem;
+        padding: 1.5rem;
+        border: 1px solid var(--outline);
+        border-radius: var(--radius);
+        background: color-mix(in oklab, var(--surface) 75%, transparent);
+    }
+
+    strong {
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1;
+    }
+
+    div > span {
+        color: var(--muted);
+        line-height: 1.35;
+    }
 }
 
-mdui-icon {
+.contributions {
     display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 2rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+        display: flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        padding: 0.65rem 1.15rem;
+        border: 1px solid var(--outline);
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--surface) 75%, transparent);
+        text-decoration: none;
+        transition:
+            border-color 0.2s,
+            background 0.2s;
+    }
+
+    a:hover {
+        border-color: color-mix(in oklab, var(--primary) 50%, var(--outline));
+        background: color-mix(in oklab, var(--primary) 10%, var(--surface));
+    }
+
+    span {
+        color: var(--muted);
+        font-size: 0.9rem;
+    }
+
+    span + span::before {
+        content: "· ";
+    }
 }
 
-spacer {
-    flex-grow: 1;
+.cta {
+    text-align: center;
+    padding-block: 8rem 5rem;
+
+    h2 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .pill-button {
+        margin-top: 2.5rem;
+    }
 }
 
-img,
-mdui-icon {
-    width: 100%;
-    height: auto;
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .reveal {
+            animation: reveal linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+        }
+    }
 }
 
-:not(:defined) {
-    visibility: hidden;
+@keyframes reveal {
+    from {
+        opacity: 0;
+        translate: 0 3rem;
+    }
 }
 
-a {
-    color: rgb(var(--primary));
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        scroll-behavior: auto;
+    }
+}
+
+@media (max-width: 800px) {
+    :root {
+        --rail-width: 0px;
+    }
+
+    /* On phones the nav floats at the bottom, within thumb reach */
+    .site-header nav {
+        top: auto;
+        bottom: 1.25rem;
+    }
+
+    body {
+        padding-bottom: 5rem;
+    }
+
+    section[id] {
+        scroll-margin-top: 1rem;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .side-rail {
+        position: static;
+        width: auto;
+        flex-direction: row;
+        padding: 2rem 1.5rem 3rem;
+
+        &::before,
+        &::after {
+            width: auto;
+            height: 1px;
+        }
+
+        &::before {
+            background: linear-gradient(90deg, transparent, var(--accent));
+        }
+
+        &::after {
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+    }
+
+    .project {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+
+        &:nth-of-type(even) .project-media {
+            order: 0;
+        }
+    }
 }

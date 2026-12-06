@@ -1,0 +1,29 @@
+---
+import logo from "../images/logo.svg"
+
+import { email } from "../contact"
+---
+
+<header class="site-header">
+    <a class="brand" href="/">
+        <img src={logo.src} alt="" width="40" height="40" />
+        <span>
+            <small>henryhiles.com</small>
+            <strong>Henry Hiles</strong>
+        </span>
+    </a>
+    <nav>
+        <a href="/#top">Home</a>
+        <a href="/#work">Work</a>
+        <a href="/#upstream">Upstream</a>
+        <a href="/#hire">Hire</a>
+    </nav>
+    <a class="pill-button" href={email}>
+        Contact
+        <svg viewBox="0 -960 960 960" aria-hidden="true">
+            <path
+                d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"
+            ></path>
+        </svg>
+    </a>
+</header>
