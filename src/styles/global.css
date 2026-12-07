@@ -106,11 +106,8 @@ section {
     padding-block: 2.5rem;
 }
 
-.squiggle {
-    text-decoration: underline wavy var(--accent);
-    text-decoration-thickness: 0.05em;
-    text-underline-offset: 0.08em;
-    text-decoration-skip-ink: none;
+.accent {
+    color: var(--accent);
 }
 
 .gradient {
@@ -312,17 +309,15 @@ section[id] {
     text-decoration: underline 3px var(--primary);
     text-underline-offset: 0.3em;
 
-    &.wavy {
-        text-decoration-style: wavy;
+    &.alt {
         text-decoration-color: var(--accent);
-        text-decoration-thickness: 2px;
     }
 
     &:hover {
         color: var(--primary);
     }
 
-    &.wavy:hover {
+    &.alt:hover {
         color: var(--accent);
     }
 }
@@ -492,11 +487,13 @@ section[id] {
 
     a {
         display: flex;
+        flex-wrap: wrap;
         align-items: baseline;
-        gap: 0.6rem;
+        gap: 0 0.6rem;
         padding: 0.65rem 1.15rem;
         border: 1px solid var(--outline);
-        border-radius: 999px;
+        /* Fully round on one line, but not a stadium once a note wraps */
+        border-radius: 1.5rem;
         background: color-mix(in oklab, var(--surface) 75%, transparent);
         text-decoration: none;
         transition:
@@ -512,10 +509,12 @@ section[id] {
     span {
         color: var(--muted);
         font-size: 0.9rem;
+        white-space: nowrap;
     }
 
-    span + span::before {
-        content: "· ";
+    .note {
+        color: var(--accent);
+        white-space: normal;
     }
 }
 
@@ -564,6 +563,12 @@ section[id] {
     .site-header nav {
         top: auto;
         bottom: 1.25rem;
+        width: calc(100% - 2rem);
+        justify-content: space-between;
+
+        a {
+            padding-inline: clamp(0.6rem, 3vw, 1.25rem);
+        }
     }
 
     body {
@@ -575,7 +580,8 @@ section[id] {
     }
 
     .stats {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
     }
 
     .side-rail {

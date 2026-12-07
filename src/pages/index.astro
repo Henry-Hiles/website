@@ -178,7 +178,7 @@ const stackClass = (tech: string) =>
         <p class="lede">
             The servers, <a class="hl" href="#work">reproducible with Nix</a>.
             The apps, fast and native with Flutter. I run a <a
-                class="hl wavy"
+                class="hl alt"
                 href="https://federated.nexus">Matrix community</a
             > and build a Matrix client, so I work on both ends.
         </p>
@@ -299,7 +299,7 @@ const stackClass = (tech: string) =>
                                     {upstream.byRepo[repo] === 1 ? "" : "s"}
                                 </span>
                             )}
-                            {note && <span>{note}</span>}
+                            {note && <span class="note">{note}</span>}
                         </a>
                     </li>
                 ))
@@ -309,7 +309,7 @@ const stackClass = (tech: string) =>
 
     <section id="hire" class="cta reveal">
         <h2>
-            Your app <span class="squiggle">and</span> the <span class="gradient">infrastructure</span
+            Your app <span class="accent">and</span> the <span class="gradient">infrastructure</span
             > it runs on
         </h2>
         <p class="lede">
