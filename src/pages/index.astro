@@ -62,7 +62,7 @@ const projects: Project[] = [
         stack: ["Nix", "Matrix"],
         icon: { src: federatedNexusIcon, alt: "" },
         images: [{ src: federatedNexus, alt: "The federated.nexus website" }],
-        body: `A community I run for ${userCountSpan} people, hosting free, federated services like Matrix, LaSuite Docs and Forgejo, declared entirely in NixOS.`,
+        body: `A community of ${userCountSpan} people that I run. It hosts free, federated services like Matrix, LaSuite Docs, and Forgejo, provisioned and configured using NixOS.`,
     },
     {
         name: "Nexus Client",
@@ -90,7 +90,7 @@ const projects: Project[] = [
             { src: jobProcessor, alt: "The QJobProcessor mobile app" },
             { src: helpdesk, alt: "The QHelpdesk mobile app" },
         ],
-        body: "Two production apps I designed, built and shipped for Quantarc. QHelpdesk lets customers submit and track support requests; QJobProcessor lets contractors see, complete and update jobs.",
+        body: "Two apps I made for Quantarc, both in production. Customers use QHelpdesk to send in support requests and follow up on them, and contractors use QJobProcessor to see their jobs and mark them done.",
     },
     {
         name: "quadshell",
@@ -103,7 +103,7 @@ const projects: Project[] = [
                 alt: "The quadshell quick settings sheet pulled down over the app grid",
             },
         ],
-        body: `A Linux phone shell: status bar, pull-down quick settings, notifications and a lockscreen with fingerprint unlock. Alongside it I built <a href="${forge}/app-grid">app-grid</a>, its app launcher, and <a href="${forge}/qseecom-supplicant">qseecom-supplicant</a>, which got the OnePlus 6T's in-display fingerprint sensor working on Linux.`,
+        body: `A shell for Linux phones, with a status bar, quick settings, notifications, and a lockscreen. I also wrote <a href="${forge}/app-grid">app-grid</a>, an app launcher, and <a href="${forge}/qseecom-supplicant">qseecom-supplicant</a>, which gets the OnePlus 6T's in-display fingerprint sensor working on Linux so the lockscreen can use it.`,
     },
     {
         name: "Flutter packages",
@@ -123,7 +123,7 @@ const projects: Project[] = [
                 height: 1200,
             },
         ],
-        body: `Material 3 widgets on pub.dev, downloaded ${downloads} times in the last month. <a href="https://pub.dev/packages/material_emoji_picker">material_emoji_picker</a> is a fast emoji picker that also takes custom emojis, stickers and GIFs. <a href="https://pub.dev/packages/material_adaptive_sheets">material_adaptive_sheets</a> turns sheets, menus and popovers into bottom sheets on mobile and dialogs or popups on desktop.`,
+        body: `Material 3 packages I publish on pub.dev, with ${downloads} downloads last month. <a href="https://pub.dev/packages/material_emoji_picker">material_emoji_picker</a> is an emoji picker that can also handle arbitrary widgets, including custom emojis, stickers, and GIFs. <a href="https://pub.dev/packages/material_adaptive_sheets">material_adaptive_sheets</a> turns sheets, menus, and popovers into bottom sheets on mobile and dialogs or popups on desktop.`,
     },
     {
         name: "Sly",
@@ -172,22 +172,23 @@ const stackClass = (tech: string) =>
 <Layout title="Home">
     <section id="top" class="hero">
         <h1>
-            I build open, <span class="gradient">federated</span> software, end
-            to end
+            I build open, <span class="gradient">federated</span> software
         </h1>
         <p class="lede">
-            The servers, <a class="hl" href="#work">reproducible with Nix</a>.
-            The apps, fast and native with Flutter. I run a <a
+            I write apps in Flutter and run the servers behind them on <a
+                class="hl"
+                href="#work">NixOS</a
+            >. I run a <a
                 class="hl alt"
                 href="https://federated.nexus">Matrix community</a
             > and build a Matrix client, so I work on both ends.
         </p>
     </section>
 
-    <section class="stats reveal" aria-label="In numbers">
+    <section class="stats" aria-label="In numbers">
         <div>
             <strong set:html={userCountSpan} />
-            <span>people on the Matrix community I run</span>
+            <span>people in my Matrix community</span>
         </div>
         <div>
             <strong>{upstream.prs}</strong>
@@ -203,33 +204,31 @@ const stackClass = (tech: string) =>
         </div>
     </section>
 
-    <section id="about" class="reveal">
+    <section id="about">
         <h2>About</h2>
         <div class="prose">
             <p>
-                I'm Henry. The server and the app are usually built by
-                different people. I do both, so I know what an app needs from
-                its backend, and what a backend needs to stay up.
+                I'm Henry. I can write both a client and server, so I know what
+                each part needs to handle.
             </p>
             <p>
-                On the server I use NixOS with flakes, flake-parts and Agenix:
-                every machine is declared, reproducible and easy to roll back.
-                In the app I use Flutter with Riverpod, Freezed and Flutter
-                Hooks, shipping one codebase to Android, iOS, desktop and the
-                web.
+                My servers run NixOS, so every machine's config lives in git and
+                it's easy to roll back if something breaks. For apps I use
+                Flutter with Riverpod, Freezed, and Flutter Hooks, and the same
+                code runs on Android, iOS, desktop, and the web.
             </p>
             <p class="small">
                 Certified in Microsoft Azure (AZ-900, DP-900, AI-900), Google
-                Cybersecurity and Meta Front-End Development.
+                Cybersecurity, and Meta Front-End Development.
             </p>
         </div>
     </section>
 
     <section id="work">
-        <h2 class="reveal">Work</h2>
+        <h2>Work</h2>
         {
             projects.map((project) => (
-                <article class="project reveal">
+                <article class="project">
                     <div class="project-text">
                         <div class="meta">
                             <span class="chip">{project.dates}</span>
@@ -280,12 +279,14 @@ const stackClass = (tech: string) =>
         }
     </section>
 
-    <section id="upstream" class="reveal">
-        <h2>Upstream</h2>
+    <section id="contributions">
+        <h2>Contributions</h2>
         <p class="prose">
-            When something I depend on is broken, I fix it at the source: {
-                upstream.prs
-            } merged pull requests to {upstream.projects} projects, including:
+            I'm committed to the open-source ecosystem, so I upstream a lot of
+            features, bug fixes, and security fixes to the open-source projects
+            I use. So far that's {upstream.prs} merged pull requests across {
+                upstream.projects
+            } projects, including:
         </p>
         <ul class="contributions">
             {
@@ -307,20 +308,20 @@ const stackClass = (tech: string) =>
         </ul>
     </section>
 
-    <section id="hire" class="cta reveal">
+    <section id="hire" class="cta">
         <h2>
             Your app <span class="accent">and</span> the <span class="gradient">infrastructure</span
             > it runs on
         </h2>
         <p class="lede">
-            I build multiplatform Flutter apps and the NixOS systems behind
-            them, designed together and reproducible from day one.
+            I can build your Flutter app and set up the NixOS servers it runs
+            on. Send me an email with what you need.
         </p>
         <a class="pill-button big" href={email}>Get a quote</a>
     </section>
 
-    <!-- Optional: live user count. Without JS the build-time number stays. -->
-    <script is:inline define:vars={{ userCountUrl }}>
+    <!-- Optional live user count. Without JS the build-time number stays. -->
+    <script define:vars={{ userCountUrl }}>
         fetch(userCountUrl)
             .then((response) => response.json())
             .then(({ count }) => {
@@ -328,6 +329,5 @@ const stackClass = (tech: string) =>
                 for (const element of document.querySelectorAll(".user-count"))
                     element.textContent = count.toLocaleString("en")
             })
-            .catch(() => {})
     </script>
 </Layout>

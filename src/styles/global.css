@@ -531,23 +531,6 @@ section[id] {
     }
 }
 
-@supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-        .reveal {
-            animation: reveal linear both;
-            animation-timeline: view();
-            animation-range: entry 0% entry 35%;
-        }
-    }
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        translate: 0 3rem;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     :root {
         scroll-behavior: auto;
