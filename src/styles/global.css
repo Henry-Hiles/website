@@ -283,7 +283,8 @@ section[id] {
 }
 
 .hero {
-    min-height: calc(100svh - 14rem);
+    /* Fill the screen below the header (1.5rem padding each side + brand) */
+    min-height: calc(100svh - 6rem);
     display: grid;
     place-content: center;
     text-align: center;
@@ -449,34 +450,6 @@ section[id] {
     }
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    padding-block: 0 3rem;
-
-    div {
-        display: grid;
-        align-content: start;
-        gap: 0.4rem;
-        padding: 1.5rem;
-        border: 1px solid var(--outline);
-        border-radius: var(--radius);
-        background: color-mix(in oklab, var(--surface) 75%, transparent);
-    }
-
-    strong {
-        font-size: clamp(2rem, 4vw, 3rem);
-        font-weight: 800;
-        line-height: 1;
-    }
-
-    div > span {
-        color: var(--muted);
-        line-height: 1.35;
-    }
-}
-
 .contributions {
     display: flex;
     flex-wrap: wrap;
@@ -560,11 +533,6 @@ section[id] {
 
     section[id] {
         scroll-margin-top: 1rem;
-    }
-
-    .stats {
-        grid-template-columns: 1fr;
-        gap: 0.75rem;
     }
 
     .side-rail {

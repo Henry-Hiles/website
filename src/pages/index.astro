@@ -23,11 +23,6 @@ const [userCount, downloads, upstream] = await Promise.all([
     getUpstream(),
 ])
 
-// Shipping Flutter apps to production since the first Quantarc app, Aug 2023.
-const flutterYears = Math.floor(
-    (Date.now() - Date.UTC(2023, 7)) / (365.25 * 24 * 60 * 60 * 1000),
-)
-
 const forge = "https://git.federated.nexus/Henry-Hiles"
 const userCountSpan = `<span class="user-count">${userCount}</span>`
 
@@ -183,25 +178,6 @@ const stackClass = (tech: string) =>
                 href="https://federated.nexus">Matrix community</a
             > and build a Matrix client, so I work on both ends.
         </p>
-    </section>
-
-    <section class="stats" aria-label="In numbers">
-        <div>
-            <strong set:html={userCountSpan} />
-            <span>people in my Matrix community</span>
-        </div>
-        <div>
-            <strong>{upstream.prs}</strong>
-            <span>merged PRs to {upstream.projects} open-source projects</span>
-        </div>
-        <div>
-            <strong>{downloads}</strong>
-            <span>monthly downloads of my Flutter packages</span>
-        </div>
-        <div>
-            <strong>{flutterYears}+ years</strong>
-            <span>shipping Flutter apps to production</span>
-        </div>
     </section>
 
     <section id="about">
