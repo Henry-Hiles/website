@@ -23,7 +23,7 @@ export async function getUserCount() {
     return typeof json?.count === "number" ? format(json.count) : "over 1,200"
 }
 
-export const pubPackages = ["material_emoji_picker", "material_adaptive_sheets"]
+const pubPackages = ["material_emoji_picker", "material_adaptive_sheets"]
 
 export async function getPackageDownloads() {
     const scores = await Promise.all(
@@ -37,6 +37,9 @@ export async function getPackageDownloads() {
 }
 
 const user = "Henry-Hiles"
+
+/** Merged PR counts, keyed by repo as "host/owner/name". */
+type Counts = Record<string, number>
 
 // Merged PRs to other people's projects: own accounts and orgs, and projects
 // I maintain, are excluded.
@@ -59,27 +62,39 @@ const forgejoRepos = [
     "codeberg.org/timedout/.profile",
 ]
 
-/** Link to my PRs on a repo, given as "host/owner/name". */
+// GNOME's GitLab blocks unauthed API requests, so these are counted by hand.
+const manualCounts: Counts = {
+    "gitlab.gnome.org/GNOME/snapshot": 1,
+}
+
+/** Link to my merged PRs on a repo. */
 export function mergedPrsUrl(repo: string) {
     const [host, ...path] = repo.split("/")
     if (host === "github.com")
         return `https://${repo}/pulls?q=${encodeURIComponent(`is:pr is:merged author:${user}`)}`
+    if (host.startsWith("gitlab."))
+        return `https://${repo}/-/merge_requests?state=merged&author_username=${user}`
     return `https://${host}/${path.join("/")}/pulls?state=closed&poster=${forgejoIds[host]}`
 }
 
 async function getGithubMerged() {
-    const json = await getJson(
-        `https://api.github.com/search/issues?q=${encodeURIComponent(githubQuery)}&per_page=100`,
-    )
-    if (typeof json?.total_count !== "number") return undefined
-
-    // Only the first 100 results are counted per repo; fine until there are more.
-    const byRepo: Record<string, number> = {}
-    for (const item of json.items) {
-        const repo = item.repository_url.replace("https://api.github.com/repos/", "github.com/")
-        byRepo[repo] = (byRepo[repo] ?? 0) + 1
+    // Search returns 100 per page, and at most 1,000 results in all.
+    const counts: Counts = {}
+    for (let page = 1; page <= 10; page++) {
+        const json = await getJson(
+            `https://api.github.com/search/issues?q=${encodeURIComponent(githubQuery)}&per_page=100&page=${page}`,
+        )
+        if (!Array.isArray(json?.items)) return undefined
+        for (const item of json.items) {
+            const repo = item.repository_url.replace(
+                "https://api.github.com/repos/",
+                "github.com/",
+            )
+            counts[repo] = (counts[repo] ?? 0) + 1
+        }
+        if (page * 100 >= json.total_count) break
     }
-    return { total: json.total_count as number, byRepo }
+    return counts
 }
 
 async function getForgejoMerged(repo: string) {
@@ -93,27 +108,23 @@ async function getForgejoMerged(repo: string) {
         merged += items.filter((item) => item.pull_request?.merged).length
         if (items.length < 50) break
     }
-    return merged
+    const counts: Counts = merged ? { [repo]: merged } : {}
+    return counts
 }
 
 export async function getUpstream() {
-    const [github, ...forgejo] = await Promise.all([
+    const sources = await Promise.all([
         getGithubMerged(),
         ...forgejoRepos.map(getForgejoMerged),
     ])
+    const byRepo: Counts = Object.assign({}, manualCounts, ...sources)
 
-    const byRepo: Record<string, number> = { ...github?.byRepo }
-    forgejoRepos.forEach((repo, i) => {
-        if (forgejo[i]) byRepo[repo] = forgejo[i]
-    })
-
-    // If any source failed, show a safe lower bound rather than an undercount.
-    if (!github || forgejo.some((count) => count === undefined))
+    if (sources.includes(undefined))
         return { prs: "120+", projects: "40+", byRepo }
 
-    const forgejoTotal = forgejo.reduce((sum, count) => sum! + count!, 0)!
+    const prs = Object.values(byRepo).reduce((sum, count) => sum + count, 0)
     return {
-        prs: format(github.total + forgejoTotal),
+        prs: format(prs),
         projects: format(Object.keys(byRepo).length),
         byRepo,
     }

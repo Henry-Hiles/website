@@ -151,13 +151,25 @@ const contributions = [
     { name: "gomuks", repo: "github.com/gomuks/gomuks" },
     { name: "niri", repo: "github.com/niri-wm/niri" },
     { name: "Ruma", repo: "github.com/ruma/ruma" },
+    { name: "nix2flatpak", repo: "github.com/neobrain/nix2flatpak" },
     { name: "mautrix-go", repo: "github.com/mautrix/go" },
     { name: "Smithay", repo: "github.com/Smithay/smithay" },
     { name: "nix-maid", repo: "codeberg.org/viperML/nix-maid" },
+    { name: "nh", repo: "github.com/nix-community/nh" },
     { name: "Chorus", repo: "codeberg.org/polyphony/chorus" },
-    { name: "UnifiedPush", repo: "codeberg.org/UnifiedPush/flutter-connector" },
-    { name: "Matrix spec", repo: "github.com/matrix-org/matrix-spec" },
+    { name: "UP Flutter Connector", repo: "codeberg.org/UnifiedPush/flutter-connector" },
+    { name: "matrix-spec", repo: "github.com/matrix-org/matrix-spec" },
+    { name: "Snapshot", repo: "gitlab.gnome.org/GNOME/snapshot" },
     { name: "gsettings.dart", repo: "github.com/canonical/gsettings.dart" },
+    { name: "flutter-webrtc", repo: "github.com/flutter-webrtc/flutter-webrtc" },
+    {
+        name: "flutter-plugins",
+        repo: "github.com/MixinNetwork/flutter-plugins",
+    },
+    {
+        name: "native_toolchain_rust",
+        repo: "github.com/GregoryConrad/native_toolchain_rust",
+    },
 ]
 
 const stackClass = (tech: string) =>
@@ -266,20 +278,18 @@ const stackClass = (tech: string) =>
         </p>
         <ul class="contributions">
             {
-                contributions.map(({ name, repo, note }) => (
-                    <li>
-                        <a href={mergedPrsUrl(repo)}>
-                            <strong>{name}</strong>
-                            {upstream.byRepo[repo] && (
-                                <span>
-                                    {upstream.byRepo[repo]} PR
-                                    {upstream.byRepo[repo] === 1 ? "" : "s"}
-                                </span>
-                            )}
-                            {note && <span class="note">{note}</span>}
-                        </a>
-                    </li>
-                ))
+                contributions.map(({ name, repo, note }) => {
+                    const prs = upstream.byRepo[repo]
+                    return (
+                        <li>
+                            <a href={mergedPrsUrl(repo)}>
+                                <strong>{name}</strong>
+                                {prs && <span>{prs} PR{prs === 1 ? "" : "s"}</span>}
+                                {note && <span class="note">{note}</span>}
+                            </a>
+                        </li>
+                    )
+                })
             }
         </ul>
     </section>
